@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="6.20.13@9dd07528c4f058df1572d40ab2db5c1566a728f2">
+<files psalm-version="7.42.0@deecc8e86e48a33d1e9f6ac199041085344def1d">
   <file src="src/ShapeFile.php">
     <ClassMustBeFinal>
       <code><![CDATA[ShapeFile]]></code>
@@ -86,6 +86,7 @@
       <code><![CDATA[$this->shpData['parts'][$i]['points']]]></code>
       <code><![CDATA[$this->shpData['parts'][$i]['points']]]></code>
       <code><![CDATA[$this->shpData['parts'][$part + 1]]]></code>
+      <code><![CDATA[$this->shpData['parts'][$part + 1]]]></code>
       <code><![CDATA[$this->shpData['parts'][$partIndex]['points'][$count]]]></code>
       <code><![CDATA[$this->shpData['parts'][$partIndex]['points'][$i + 1]]]></code>
       <code><![CDATA[$this->shpData['points'][$i + 1]]]></code>
@@ -96,10 +97,13 @@
       <code><![CDATA[$value]]></code>
     </MixedArrayAccess>
     <MixedArrayAssignment>
+      <code><![CDATA[$this->shpData['parts'][$i]]]></code>
       <code><![CDATA[$this->shpData['parts'][$partIndex]]]></code>
       <code><![CDATA[$this->shpData['parts'][$partIndex]]]></code>
       <code><![CDATA[$this->shpData['parts'][$partIndex]['points']]]></code>
       <code><![CDATA[$this->shpData['parts'][$partIndex]['points'][$i]]]></code>
+      <code><![CDATA[$this->shpData['parts'][$part]]]></code>
+      <code><![CDATA[$this->shpData['parts'][$part]]]></code>
       <code><![CDATA[$this->shpData['parts'][$part]]]></code>
       <code><![CDATA[$this->shpData['parts'][$part]['points']]]></code>
       <code><![CDATA[$this->shpData['parts'][$part]['points'][$i]]]></code>
@@ -108,6 +112,7 @@
       <code><![CDATA[$this->shpData['points'][$i]]]></code>
       <code><![CDATA[$this->shpData['points'][$i]]]></code>
       <code><![CDATA[$this->shpData['points'][$i][$type]]]></code>
+      <code><![CDATA[$this->shpData['points'][]]]></code>
       <code><![CDATA[$this->shpData['points'][]]]></code>
     </MixedArrayAssignment>
     <MixedArrayOffset>
@@ -146,9 +151,6 @@
       <code><![CDATA[hasMeasure]]></code>
       <code><![CDATA[readSHP]]></code>
     </PossiblyNullReference>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$this->shpData['parts']]]></code>
-    </PossiblyUndefinedArrayOffset>
     <PropertyNotSetInConstructor>
       <code><![CDATA[$shpFile]]></code>
     </PropertyNotSetInConstructor>
@@ -165,6 +167,34 @@
     <MixedArgument>
       <code><![CDATA[$shp->records[0]->shpData['parts']]]></code>
     </MixedArgument>
+    <UnspecificCountAssertion>
+      <code><![CDATA[self::assertEquals($parts, count($shp->records[0]->shpData['parts']))]]></code>
+      <code><![CDATA[self::assertEquals($records, count($shp->records))]]></code>
+      <code><![CDATA[self::assertEquals(3, count($shp->records))]]></code>
+      <code><![CDATA[self::assertEquals(3, count($shp->records))]]></code>
+      <code><![CDATA[self::assertEquals(4, count($shp->records))]]></code>
+      <code><![CDATA[self::assertEquals(5, count($shp->records))]]></code>
+      <code><![CDATA[self::assertEquals(5, count($shp->records))]]></code>
+      <code><![CDATA[self::assertEquals(count($shp->records), count($shp2->records))]]></code>
+    </UnspecificCountAssertion>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[self::assertEquals(
+            -1,
+            $shp->getIndexFromDBFData('CNTRY_NAME', 'nonexisting'),
+        )]]></code>
+      <code><![CDATA[self::assertEquals(
+            218,
+            $shp->getIndexFromDBFData('CNTRY_NAME', 'Czech Republic'),
+        )]]></code>
+      <code><![CDATA[self::assertEquals('', $shp->lastError)]]></code>
+      <code><![CDATA[self::assertEquals('It wasn\'t possible to find the DBase file ""', $shp->lastError)]]></code>
+      <code><![CDATA[self::assertEquals('Not a SHP file (file code mismatch)', $shp->lastError)]]></code>
+      <code><![CDATA[self::assertEquals('Null Shape', $obj->getShapeName())]]></code>
+      <code><![CDATA[self::assertEquals('Point', $obj->getShapeName())]]></code>
+      <code><![CDATA[self::assertEquals('Point', $obj->getShapeName())]]></code>
+      <code><![CDATA[self::assertEquals('Unknown Shape', $obj->getShapeName())]]></code>
+      <code><![CDATA[self::assertNotEquals('', $shp->lastError)]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tests/UtilTest.php">
     <ClassMustBeFinal>
