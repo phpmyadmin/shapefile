@@ -133,12 +133,6 @@ parameters:
 			path: src/ShapeRecord.php
 
 		-
-			message: '#^Cannot call method eofSHP\(\) on PhpMyAdmin\\ShapeFile\\ShapeFile\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/ShapeRecord.php
-
-		-
 			message: '#^Cannot call method hasMeasure\(\) on PhpMyAdmin\\ShapeFile\\ShapeFile\|null\.$#'
 			identifier: method.nonObject
 			count: 2
