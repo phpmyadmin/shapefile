@@ -56,7 +56,7 @@ use function unlink;
  */
 class ShapeFile
 {
-    public final const MAGIC = 0x270a;
+    public final const int MAGIC = 0x270a;
 
     /** @var resource|false */
     private $shpFile = false;

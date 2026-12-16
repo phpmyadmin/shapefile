@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [4.1.0] - Unreleased
+
+### Removed
+
+- [#50](https://github.com/phpmyadmin/shapefile/pull/50): Bump minimum PHP version to 8.3.0
+
 ## [4.0.2] - 2026-11-18
 
 ### Security
@@ -163,6 +169,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - Initial release based on bfShapeFiles
 
+[4.1.0]: https://github.com/phpmyadmin/shapefile/compare/4.0.x...master
 [4.0.2]: https://github.com/phpmyadmin/shapefile/compare/4.0.1...4.0.2
 [4.0.1]: https://github.com/phpmyadmin/shapefile/compare/4.0.0...4.0.1
 [4.0.0]: https://github.com/phpmyadmin/shapefile/compare/3.1.0...4.0.0

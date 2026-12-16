@@ -19,7 +19,7 @@ build:
     analysis:
       environment:
         php:
-          version: 8.2.29 # vimeo/psalm needs a newer version
+          version: 8.3
       dependencies:
         before:
           - sudo /home/scrutinizer/.phpenv/shims/php -f /usr/bin/composer.phar self-update --2
